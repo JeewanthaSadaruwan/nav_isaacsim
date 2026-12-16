@@ -1,0 +1,161 @@
+% StageVLN -- two-page project overview for the Unitree Go2 collaboration.
+% Build:  tectonic main.tex        (or: latexmk -pdf main.tex)
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.55cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- video links
+% Google Drive upload is pending: each link points to the shared Drive folder for now.
+% After uploading, replace each URL with the file's own sharing link and rebuild.
+\newcommand{\driveFolder}{https://drive.google.com/drive/folders/1DTrht-NgmvbFrGM3qzkzfY4qrz5ISEZE?usp=sharing}
+\newcommand{\linkGT}{\driveFolder}
+\newcommand{\linkBaseline}{\driveFolder}
+\newcommand{\linkStage}{\driveFolder}
+\newcommand{\linkCompare}{\driveFolder}
+
+% ---------------------------------------------------------------- style
+\definecolor{accent}{RGB}{38,70,140}
+\definecolor{gtc}{RGB}{60,170,100}
+\definecolor{blc}{RGB}{230,126,60}
+\definecolor{stc}{RGB}{110,130,250}
+\definecolor{note}{RGB}{185,110,20}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlist{nosep,leftmargin=1.2em,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\vlink}[2]{\href{#1}{\textcolor{accent}{\underline{#2}}}}
+\renewcommand{\bibsection}{}
+\pagestyle{empty}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title
+\begin{center}
+{\LARGE\bfseries\color{accent} StageVLN: From Long-Horizon Vision-Language Navigation\\[2pt] in Simulation to Physical Robot Deployment}\\[5pt]
+{\large Proposed Physical Implementation Using the Unitree Go2 Quadruped Robot}\\[5pt]
+{\small Final-year research project \,$\cdot$\, Department of Electronic and Telecommunication Engineering\\ University of Moratuwa, Sri Lanka \,$\cdot$\, December 2026}
+\end{center}
+\vspace{-4pt}{\color{accent}\rule{\linewidth}{0.8pt}}\\[-1pt]
+{\small\textbf{Research title:} \emph{StageVLN: Spatial-Task Aligned Memory with Goal Verification and Failure Recovery for Long-Horizon Vision-Language Navigation.}}
+
+\section{Research Motivation}
+In \emph{Vision-Language Navigation} (VLN), a robot receives an everyday instruction, such as
+\emph{``take the bath towel in the bedroom to the laundry basket in the bathroom, then retrieve a bag from the kitchen''},
+and must reach each place using only its own camera images. \emph{Long-horizon} instructions like this chain several dependent
+subtasks across rooms and floors, so one early mistake affects everything after it. Typical failures of current models:
+\begin{itemize}
+  \item \textbf{Premature stopping:} declaring a goal reached while it is still far away.
+  \item \textbf{Navigation loops:} revisiting the same area without making progress.
+  \item \textbf{No memory of explored places:} forgetting where the robot has already been and what it saw there.
+  \item \textbf{Incomplete multi-stage execution:} losing track of which subtask is current, or never continuing to the next one.
+\end{itemize}
+
+\section{Our Proposed Approach: StageVLN}
+We use \textbf{FantasyVLN}~\citep{fantasyvln2026zuo}, a recent 7-billion-parameter vision-language navigation model, as our baseline,
+evaluated on the long-horizon LH-VLN benchmark~\citep{song2024towards} in the Habitat simulator~\citep{savva2019habitat} with HM3D homes~\citep{ramakrishnan2021hm3d}.
+StageVLN aims to wrap the baseline with four components, \emph{without retraining the base model}:
+\begin{itemize}
+  \item \textbf{Spatial / topological memory} of visited places, observed objects and how rooms connect.
+  \item \textbf{Subtask progress tracking}: an explicit record of which subtask is active and which are complete.
+  \item \textbf{Goal verification}: checking a STOP decision against visual evidence before accepting it.
+  \item \textbf{Failure detection and recovery}: detecting loops or lack of progress and re-guiding the robot using memory.
+\end{itemize}
+\textcolor{note}{\textbf{Status:} these are proposed capabilities under development, not validated results.}
+The baseline (official code and pretrained weights) is reproduced and instrumented, and the points where corrective guidance can be injected are identified.
+
+\section{Simulation Demonstration}
+All three trajectories below use the \emph{same} LH-VLN test episode (HM3D scene 00861, 3 subtasks, goals on two floors), the same instruction and the same start pose.
+\begin{center}
+\href{\linkCompare}{\includegraphics[width=0.62\linewidth]{figures/comparison_thumbnail.jpg}}\\[1pt]
+{\footnotesize Frame from the three-way comparison video at the moment the baseline stops early (click to open).}
+\end{center}
+\vspace{-6pt}
+\begin{itemize}[leftmargin=1em]
+  \item[\textcolor{gtc}{\rule{6pt}{6pt}}] \vlink{\linkGT}{Ground Truth / Reference Navigation}: the dataset's expert action sequence replayed in Habitat. All 3 subtasks are reached (STOP within 0.13--0.29\,m of each goal).
+  \item[\textcolor{blc}{\rule{6pt}{6pt}}] \vlink{\linkBaseline}{FantasyVLN Baseline}: real inference with the official pretrained model. It predicts STOP after 47 actions while still 26.7\,m from the first goal; result: \textbf{destination not reached} (0 of 3 subtasks).
+  \item[\textcolor{stc}{\rule{6pt}{6pt}}] \vlink{\linkStage}{StageVLN Conceptual Recovery}: replays the baseline's own actions up to its premature STOP, withholds that STOP (``goal not verified'') and continues with a scripted shortest-path planner standing in for memory-guided recovery. \textcolor{note}{\emph{Illustrative behaviour; not a measured model result.}}
+  \item[\textcolor{accent}{\rule{6pt}{6pt}}] \vlink{\linkCompare}{Three-Way Comparison}: the three runs side by side with two-floor maps, aligned at subtask boundaries.
+\end{itemize}
+{\small Partial evaluation so far (6 locally available test episodes, 16 subtasks): FantasyVLN completed 0 of 16 subtasks.}
+
+\newpage
+\section{Transition from Habitat to the Unitree Go2}
+In simulation the agent's camera images go to the model, which returns discrete actions (move forward 0.25\,m, turn 30$^\circ$, stop).
+On the robot, the same decision loop would run with the Go2 as a mobile sensing and navigation platform: camera frames are streamed to the navigation pipeline, and each discrete action is executed as a short, closed-loop motion by the robot's own locomotion controller. A candidate system:
+
+\smallskip
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}X@{}}
+\toprule
+\textbf{Component} & \textbf{Role and what must be verified} \\
+\midrule
+Unitree Go2 quadruped & Mobile base; built-in gait control. \emph{Verify model variant and which control interfaces are accessible.} \\
+Camera / depth sensing & RGB input for the model; depth or range data for safety. \emph{Verify the sensors available on the unit; add an external camera if needed.} \\
+Computing & In our setup the FantasyVLN model uses about 17\,GB of GPU memory and about 0.7\,s per inference call (measured on an RTX 5090), so a networked GPU workstation is the likely first option. \emph{Onboard computing to be assessed.} \\
+ROS\,2 integration & Common interface for sensor streams, odometry and motion commands. \emph{Verify ROS\,2 support for the unit.} \\
+Navigation decision pipeline & FantasyVLN baseline mapping images + instruction to actions; translation of actions into safe velocity commands. \\
+StageVLN components & Subtask tracker, spatial memory, goal verifier and recovery logic running alongside the baseline. \\
+\bottomrule
+\end{tabularx}
+
+\section{Proposed Physical Implementation Workflow}
+\begin{center}
+\begin{tikzpicture}[node distance=3mm and 3mm,
+  box/.style={draw=accent,thick,rounded corners=2pt,fill=accent!6,align=center,font=\footnotesize,minimum height=14mm,text width=1.88cm},
+  arr/.style={-{Stealth[length=2mm]},thick,accent}]
+\node[box] (a) {\textbf{1} Verify Go2 hardware \& SDK access};
+\node[box,right=of a] (b) {\textbf{2} Robot communication \& sensor streams};
+\node[box,right=of b] (c) {\textbf{3} Mapping, localization \& safe motion};
+\node[box,right=of c] (d) {\textbf{4} Connect navigation reasoning};
+\node[box,right=of d] (e) {\textbf{5} Short instructions};
+\node[box,right=of e] (f) {\textbf{6} Multi-stage tasks};
+\node[box,right=of f,fill=stc!12,draw=stc] (g) {\textbf{7} Memory-guided recovery \& goal verification};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+Each stage must work before the next begins. Safety measures (emergency stop, speed limits, obstacle checks, a fixed test area) apply from stage~3 onwards, and every step is logged so that baseline and StageVLN runs on the same tasks can be compared.
+Before hardware trials, the published Go2 model in NVIDIA Isaac Lab could optionally be used for software-in-the-loop testing of the motion interface; this is not yet set up.
+
+\section{Expected Research Outcomes}
+\begin{itemize}
+  \item A demonstration of language-conditioned navigation on a physical quadruped.
+  \item An investigation of long-horizon, multi-stage task execution outside simulation.
+  \item An evaluation of failure detection and recovery (premature stops, loops, lost progress).
+  \item A comparison of the baseline with memory-assisted navigation on identical tasks.
+  \item Documented sim-to-real challenges: perception differences, latency, motion execution and safety.
+\end{itemize}
+We aim to measure these effects carefully; we do not assume in advance that StageVLN will improve on the baseline.
+
+\section{Collaboration and Next Steps}
+Our immediate goal is to confirm the technical compatibility of the available Unitree Go2 (variant, sensors, SDK/ROS\,2 access, computing options) and to agree on a practical experimental plan: a safe test space, a schedule for short supervised sessions, and data-handling arrangements.
+We would welcome a short technical meeting to review the demonstration videos and these requirements together.
+
+\medskip
+\textbf{Demonstration videos} (shared folder): \vlink{\driveFolder}{Google Drive folder}\\
+{\small 01\_GroundTruth\_Reference\_Navigation.mp4 \,$\cdot$\, 02\_FantasyVLN\_Baseline.mp4\\ 03\_StageVLN\_Conceptual\_Recovery.mp4 \,$\cdot$\, 04\_StageVLN\_Three\_Way\_Comparison.mp4}
+
+\vspace{2pt}
+{\color{accent}\rule{\linewidth}{0.5pt}}\\[-2pt]
+{\footnotesize\textbf{References}}
+\vspace{-4pt}
+{\scriptsize
+\bibliographystyle{unsrtnat}
+\bibliography{references}}
+
+\end{document}

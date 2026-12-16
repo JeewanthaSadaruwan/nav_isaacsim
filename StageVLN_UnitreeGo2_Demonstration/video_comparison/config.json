@@ -1,0 +1,86 @@
+{
+  "_comment": "Configuration for create_comparison.py. Paths are relative to this folder. Edit freely.",
+  "output": "output/StageVLN_Three_Way_Research_Demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crf": 18,
+
+  "episode": {
+    "simulator": "Habitat",
+    "scene": "HM3D 00861",
+    "instruction": "Take the bath towel in bedroom to the laundry basket in bathroom, then retrieve a bag from the kitchen.",
+    "subtasks": ["Find / reach the bath towel", "Take towel to laundry basket in bathroom", "Retrieve bag from kitchen"]
+  },
+
+  "source_layout": {
+    "_comment": "Where the content sits inside each 1920x1080 source video (x, y, w, h). The camera crop stops at y=596 so that the source videos' own banners (rows 600-700) never appear. The map box is the two-floor top-down map.",
+    "front_view_origin": [660, 156],
+    "camera_box": [660, 156, 600, 440],
+    "map_box": [1290, 808, 596, 262],
+    "verify_max_mean_abs_err": 6.0
+  },
+
+  "sync": {
+    "_comment": "steps_per_second = playback speed of navigation steps (source videos: 8). Segments are aligned at subtask boundaries; a run that finishes a subtask early is frozen (never looped) until the slowest run reaches the same boundary. offset_steps shifts a method's start inside a segment (0 = aligned).",
+    "mode": "subtask_boundaries",
+    "steps_per_second": 8,
+    "start_hold_s": 1.5,
+    "boundary_hold_s": 1.2,
+    "end_hold_s": 2.0,
+    "offset_steps": {"ground_truth": 0, "fantasyvln": 0, "stagevln": 0},
+    "slow_motion": [
+      {"_comment": "around the FantasyVLN premature STOP (subtask 1)", "subtask": 1, "from_step": 44, "to_step": 70, "rate": 0.35}
+    ]
+  },
+
+  "intro": {"title_s": 3.5, "instruction_s": 4.0},
+  "end_screen_s": 7.0,
+  "footer": "StageVLN – University of Moratuwa",
+  "show_timeline": true,
+
+  "methods": {
+    "ground_truth": {
+      "title": "GROUND TRUTH / REFERENCE",
+      "subtitle": "Expert trajectory",
+      "short": "GT",
+      "kind": "reference",
+      "color": [70, 180, 110],
+      "video": "../videos/processed/01_GroundTruth_Reference_Navigation.mp4",
+      "source_run": "videos/source/ground_truth_replay__batch_1__episode_20",
+      "metadata": "ground_truth.json",
+      "narrative_events": []
+    },
+    "fantasyvln": {
+      "title": "FANTASYVLN BASELINE",
+      "subtitle": "Original pretrained model",
+      "short": "FantasyVLN",
+      "kind": "measured",
+      "color": [235, 135, 60],
+      "video": "../videos/processed/02_FantasyVLN_Baseline.mp4",
+      "source_run": "videos/source/fantasyvln_baseline__batch_1__episode_20",
+      "metadata": "fantasyvln.json",
+      "narrative_events": []
+    },
+    "stagevln": {
+      "title": "STAGEVLN – CONCEPTUAL RECOVERY",
+      "subtitle": "Goal verification + recovery illustration",
+      "short": "StageVLN (concept)",
+      "kind": "conceptual",
+      "color": [120, 140, 255],
+      "video": "../videos/processed/03_StageVLN_Conceptual_Recovery.mp4",
+      "source_run": "videos/source/stagevln_conceptual_recovery__batch_1__episode_20",
+      "metadata": "stagevln.json",
+      "narrative_events": [
+        {"step": "failure_point", "offset_s": 0.0, "duration_s": 1.8, "type": "stop_candidate",
+         "title": "Premature STOP detected", "detail": "Baseline policy proposes STOP during subtask 1",
+         "timeline_label": "StageVLN: STOP rejected",
+         "explanation": "FantasyVLN predicts STOP while the bath towel is still far away. The StageVLN illustration checks the goal, rejects the STOP and keeps navigating."},
+        {"step": "failure_point", "offset_s": 1.8, "duration_s": 1.8, "type": "goal_not_verified",
+         "title": "Goal verification: FAILED", "detail": "Subtask 1 goal not reached → STOP rejected"},
+        {"step": "failure_point", "offset_s": 3.6, "duration_s": 2.8, "type": "recovery_initiated",
+         "title": "Continue navigation", "detail": "Recovery initiated (illustrative scripted planner)"}
+      ]
+    }
+  }
+}

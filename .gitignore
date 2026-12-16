@@ -1,0 +1,49 @@
+# ---- Large assets (download again with the scripts in tools/ and downloads/) ----
+checkpoints/
+habitat_data/
+downloads/
+
+# Official FantasyVLN repo is its own git repo (upstream Fantasy-AMAP/fantasy-vln @ 01be276).
+# Our only change is the single-GPU option in lhvln/habitat_base/config.py, see docs/ENVIRONMENT_SETUP.md
+fantasy-vln/
+
+# ---- Generated outputs ----
+results/
+outputs/
+StageVLN_UnitreeGo2_Demonstration/upload_to_drive/
+StageVLN_UnitreeGo2_Demonstration/videos/
+StageVLN_UnitreeGo2_Demonstration/video_comparison/output/
+StageVLN_UnitreeGo2_Demonstration/video_comparison/assets/*.mp4
+StageVLN_UnitreeGo2_Demonstration/output/
+*.mp4
+*.avi
+*.npy
+*.npz
+
+# Keep the final demonstration PDF and its figures, ignore LaTeX build files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# ---- Python / tools ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- Secrets and machine-specific files ----
+.env
+*.token
+*_token*
+.cache/
+NvStreamer-*.etli
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store

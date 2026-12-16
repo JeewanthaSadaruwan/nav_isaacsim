@@ -1,0 +1,50 @@
+% ---------------------------------------------------------------------------
+% 6.1 Preliminary Simulation Environment in NVIDIA Isaac Sim
+% Paste after the opening of Section 6 in the proposal.
+% Needs in the preamble: \usepackage{graphicx,hyperref,tikz} and \usetikzlibrary{arrows.meta,positioning}
+% Figures: figures/isaac_go2_frame_a.png, figures/isaac_go2_frame_b.png
+% ---------------------------------------------------------------------------
+\subsection{Preliminary Simulation Environment in NVIDIA Isaac Sim}
+\label{sec:isaac-sim}
+
+Alongside the ongoing StageVLN research in Habitat-Sim, we have prepared an initial simulation environment in
+NVIDIA Isaac Sim using a Unitree Go2 quadruped robot. This environment is intended to serve as an intermediate
+platform between the existing VLN research environment and physical robot deployment, and provides a
+preliminary platform for investigating instruction-based navigation with a simulated quadruped.
+
+In the current demonstration, the simulated Go2 executes multi-stage indoor navigation instructions in an
+office scene using a scripted executor: the goal of each stage is taken from the scene's ground-truth semantic
+map and reached with a conventional planner, while the robot's cameras and locomotion run as they would for a
+learned navigation model. \emph{StageVLN itself has not yet been integrated, trained or evaluated in this
+environment.} The demonstration therefore validates the simulation setup, not the StageVLN framework.
+
+The next step is to integrate the StageVLN framework with the simulated Go2 and investigate its performance.
+The environment will support navigation testing, sensor configuration, action execution, model integration
+and sim-to-real experiments. Where necessary, model adaptation or training will be investigated within the
+simulated environment before the framework is transferred to the physical Unitree Go2. Physical deployment will
+subsequently evaluate how effectively the simulation-developed navigation framework generalizes to real-world
+conditions.
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm,
+  stage/.style={draw,thick,rounded corners=2pt,align=center,font=\small,minimum height=12mm,text width=4.2cm},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+  \node[stage] (h) {\textbf{Habitat-Sim}\\StageVLN Research};
+  \node[stage,right=of h] (i) {\textbf{Isaac Sim}\\Unitree Go2 Integration\\and Validation};
+  \node[stage,right=of i] (p) {\textbf{Physical Unitree Go2}\\Sim-to-Real Evaluation};
+  \draw[arr] (h) -- (i);
+  \draw[arr] (i) -- (p);
+\end{tikzpicture}
+\end{center}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/isaac_go2_frame_a.png}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/isaac_go2_frame_b.png}
+  \caption{Preliminary Unitree Go2 simulation environment in NVIDIA Isaac Sim, prepared for future StageVLN
+  integration and sim-to-real experimentation.}
+  \label{fig:isaac-go2}
+\end{figure}
+
+\noindent Demonstration video:
+\href{https://drive.google.com/file/d/1qUUHsS7G99uvWtDElpKVbRYNkgODHE2l/view?usp=sharing}{\emph{Preliminary Unitree Go2 Navigation Demonstration in NVIDIA Isaac Sim}}.

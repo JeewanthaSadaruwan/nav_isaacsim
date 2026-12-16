@@ -1,0 +1,92 @@
+% StageVLN -- Simulation Demonstrations (updated: three-way comparison as primary demonstration)
+% Build: tectonic StageVLN_Simulation_Demonstrations_Updated.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=2.2cm,right=2.2cm,top=1.3cm,bottom=1.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage{fontspec}
+\setmonofont[Scale=0.92]{lmmono10-regular.otf}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Video links. Individual Google Drive file links were not available when this was compiled, so every link
+% opens the shared folder. Replace with per-file links once known and rebuild.
+\newcommand{\driveFolder}{https://drive.google.com/drive/folders/1DTrht-NgmvbFrGM3qzkzfY4qrz5ISEZE?usp=sharing}
+\newcommand{\linkDemo}{\driveFolder}
+\newcommand{\linkGT}{\driveFolder}
+\newcommand{\linkBaseline}{\driveFolder}
+\newcommand{\linkStage}{\driveFolder}
+
+\titleformat{\section}{\normalfont\large\scshape}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\newcommand{\video}[2]{\href{#1}{\texttt{#2}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE StageVLN --- Simulation Demonstrations}\\[5pt]
+  {\large\itshape Long-Horizon Vision-Language Navigation in Habitat}\\[8pt]
+  {\small Department of Electronic and Telecommunication Engineering\\
+  University of Moratuwa, Sri Lanka}
+\end{center}
+\vspace{-4pt}
+\hrule
+
+\section{Simulation Overview}
+The demonstrations were prepared in the Habitat simulator with a long-horizon navigation task from the
+LH-VLN benchmark. All runs use the same episode and the same starting position in a
+two-floor house (HM3D scene 00861), with the instruction \emph{``Take the bath towel in bedroom to the laundry
+basket in bathroom, then retrieve a bag from the kitchen''}, which contains three sequential subtasks.
+The main demonstration is a synchronised three-way comparison of the Ground Truth / Reference trajectory,
+the FantasyVLN baseline and the StageVLN conceptual recovery demonstration, aligned using simulator metadata
+at the start and at each subtask boundary.
+The StageVLN sequence is an illustrative recovery demonstration and should not be interpreted as a measured
+StageVLN model result.
+
+\section{Navigation Demonstration}
+\subsection{Three-Way Comparison \textup{(primary demonstration)}}
+\begin{center}
+  \href{\linkDemo}{\includegraphics[width=0.82\linewidth]{figures/three_way_demo_frame_gray.png}}\\[4pt]
+  \begin{minipage}{0.90\linewidth}\small\itshape
+  Three-way comparison of the same long-horizon navigation episode. Left: expert reference trajectory.
+  Centre: FantasyVLN baseline. Right: StageVLN conceptual recovery, illustrating goal verification and
+  continued navigation following an incorrect STOP prediction. On-screen metadata is obtained from the
+  corresponding simulator runs.
+  \end{minipage}
+\end{center}
+
+\textsc{Main video:} \video{\linkDemo}{StageVLN\_Three\_Way\_Research\_Demo.mp4}
+\hfill{\small file names link to the \href{\driveFolder}{shared Google Drive folder}}\\[2pt]
+Besides the three panels, the video shows the full instruction, per-run subtask progress, navigation step,
+distance to the current target, navigation status and key events such as STOP predictions and recovery;
+all numerical values are taken from the simulator logs.
+
+One important failure occurs when FantasyVLN predicts STOP at step 47, before reaching the bath towel of
+the first subtask; according to the simulator log, the robot is still approximately 27\,m from the target.
+Following the benchmark's episode logic, the subtask is counted as failed and the episode advances, so
+FantasyVLN resumes navigation at the next subtask boundary (the video holds its frame there for explanation).
+In this run it completes none of the three subtasks. The StageVLN conceptual demonstration illustrates the intended research direction:
+before accepting STOP, the system verifies whether the current goal has actually been reached. If verification
+fails, STOP is rejected and navigation continues (here along a path from the simulator's shortest-path planner).
+
+\subsection{Supporting individual runs}
+{\small\video{\linkGT}{01\_GroundTruth\_Reference\_Navigation.mp4} \,$\cdot$\,
+\video{\linkBaseline}{02\_FantasyVLN\_Baseline.mp4} \,$\cdot$\,
+\video{\linkStage}{03\_StageVLN\_Conceptual\_Recovery.mp4}}
+
+\section{Toward Physical Implementation}
+These simulation experiments establish the initial execution and failure-analysis framework for extending
+StageVLN toward physical deployment on the Unitree Go2 quadruped. The next phase will connect robot
+observations and navigation execution in NVIDIA Isaac Sim, followed by real-robot validation of the StageVLN
+framework.
+
+\end{document}

@@ -1,0 +1,201 @@
+{
+ "episode_id": "batch_1/episode_20",
+ "scene": "00861-GLAQ4DNUx5U",
+ "instruction": "take the bath towel in bedroom to the laundry basket in bathroom, then retrieve a bag from the kitchen",
+ "targets": [
+  "bath towel",
+  "laundry basket",
+  "bag"
+ ],
+ "same_start_pose": true,
+ "same_instruction": true,
+ "runs": {
+  "gt": {
+   "dir": "videos/source/ground_truth_replay__batch_1__episode_20",
+   "num_actions": 355,
+   "stage_ranges": [
+    [
+     0,
+     147
+    ],
+    [
+     148,
+     256
+    ],
+    [
+     257,
+     354
+    ]
+   ],
+   "result": {
+    "successes": [
+     true,
+     true,
+     true
+    ],
+    "oracle_successes": [
+     true,
+     true,
+     true
+    ],
+    "navigation_steps": [
+     148,
+     109,
+     98
+    ],
+    "navigation_errors": [
+     0.1348000168800354,
+     0.2853561341762543,
+     0.13388268649578094
+    ],
+    "gt_step": [
+     148,
+     108,
+     97
+    ],
+    "gt_path": [
+     27.72287368774414,
+     18.25084114074707,
+     16.89661979675293
+    ]
+   }
+  },
+  "baseline": {
+   "dir": "videos/source/fantasyvln_baseline__batch_1__episode_20",
+   "num_actions": 126,
+   "stage_ranges": [
+    [
+     0,
+     46
+    ],
+    [
+     47,
+     106
+    ],
+    [
+     107,
+     125
+    ]
+   ],
+   "result": {
+    "successes": [
+     false,
+     false,
+     false
+    ],
+    "oracle_successes": [
+     false,
+     false,
+     false
+    ],
+    "navigation_steps": [
+     47,
+     60,
+     19
+    ],
+    "navigation_errors": [
+     26.67534065246582,
+     30.705595016479492,
+     2.46665620803833
+    ],
+    "gt_step": [
+     148,
+     108,
+     97
+    ],
+    "gt_path": [
+     27.72287368774414,
+     27.724191665649414,
+     2.5170230865478516
+    ]
+   }
+  },
+  "stagevln": {
+   "dir": "videos/source/stagevln_conceptual_recovery__batch_1__episode_20",
+   "num_actions": 387,
+   "stage_ranges": [
+    [
+     0,
+     195
+    ],
+    [
+     196,
+     299
+    ],
+    [
+     300,
+     386
+    ]
+   ],
+   "result": {
+    "successes": [
+     true,
+     true,
+     true
+    ],
+    "oracle_successes": [
+     true,
+     true,
+     true
+    ],
+    "navigation_steps": [
+     196,
+     104,
+     87
+    ],
+    "navigation_errors": [
+     0.812255859375,
+     0.9389103651046753,
+     0.9132769107818604
+    ],
+    "gt_step": [
+     148,
+     108,
+     97
+    ],
+    "gt_path": [
+     27.72287368774414,
+     17.578977584838867,
+     16.23845863342285
+    ]
+   }
+  }
+ },
+ "segments": [
+  {
+   "stage": 0,
+   "target": "bath towel",
+   "actions": {
+    "gt": 148,
+    "baseline": 47,
+    "stagevln": 196
+   },
+   "frames": 196
+  },
+  {
+   "stage": 1,
+   "target": "laundry basket",
+   "actions": {
+    "gt": 109,
+    "baseline": 60,
+    "stagevln": 104
+   },
+   "frames": 109
+  },
+  {
+   "stage": 2,
+   "target": "bag",
+   "actions": {
+    "gt": 98,
+    "baseline": 19,
+    "stagevln": 87
+   },
+   "frames": 98
+  }
+ ],
+ "divergence_event": {
+  "step_index": 46,
+  "stage": 0,
+  "baseline_stop_distance_m": 26.67534065246582
+ }
+}

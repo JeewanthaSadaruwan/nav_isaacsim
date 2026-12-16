@@ -1,0 +1,159 @@
+% StageVLN -- Simulation Demonstrations (v2: Habitat demonstrations + preliminary Unitree Go2 in Isaac Sim)
+% Previous version: archive/StageVLN_Simulation_Demonstrations_v1.tex
+% Build: tectonic StageVLN_Simulation_Demonstrations.tex
+\documentclass[a4paper]{article}
+\usepackage[fontsize=10.5pt]{scrextend}     % 10.5 pt body text
+\usepackage[a4paper,left=2.2cm,right=2.2cm,top=1.6cm,bottom=1.7cm,footskip=0.7cm]{geometry}
+\usepackage{fontspec}                     % XeTeX: Latin Modern Roman is the default text font
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdfborder={0 0 0}]{hyperref}  % blue links, no borders
+
+% ---------------------------------------------------------------- video links
+% Videos 1-4: the individual Drive file links were not available, so these open the shared folder.
+% Replace with per-file links once known and rebuild. Video 5 links directly to its file.
+\newcommand{\driveFolder}{https://drive.google.com/drive/folders/1DTrht-NgmvbFrGM3qzkzfY4qrz5ISEZE?usp=sharing}
+\newcommand{\linkGT}{\driveFolder}
+\newcommand{\linkBaseline}{\driveFolder}
+\newcommand{\linkStage}{\driveFolder}
+\newcommand{\linkCompare}{\driveFolder}
+\newcommand{\linkGoTwo}{https://drive.google.com/file/d/1qUUHsS7G99uvWtDElpKVbRYNkgODHE2l/view?usp=sharing}
+
+% ---------------------------------------------------------------- style
+\titleformat{\section}{\fontsize{12.5}{15}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\fontsize{11}{13}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+% demonstration entry: bold run-in title, description, then the linked file name on its own line
+\newcommand{\demo}[4]{%
+  \textbf{#1}\quad #2\par\vspace{0pt}
+  {\small Video\ \href{#3}{\textit{#4}}}\par\vspace{2pt}}
+
+\begin{document}
+
+% ================================================================ title
+\begin{center}
+  {\fontsize{21}{25}\selectfont StageVLN Simulation Demonstrations}\\[6pt]
+  {\fontsize{13}{16}\selectfont\itshape Long-Horizon Vision-Language Navigation Toward Sim-to-Real Deployment}\\[8pt]
+  {\small Department of Electronic and Telecommunication Engineering\\
+  University of Moratuwa, Sri Lanka}
+\end{center}
+\vspace{-2pt}
+\hrule
+
+% ================================================================ 1
+\section{Simulation Overview}
+The StageVLN project uses two simulation environments for different research purposes.
+\textbf{Habitat-Sim} is the primary environment for developing StageVLN and evaluating it on
+long-horizon vision-language navigation benchmarks. \textbf{NVIDIA Isaac Sim} is used for robot-specific
+simulation, system integration and preparation for physical deployment on the Unitree Go2, and it provides an
+intermediate platform for investigating the transition from a simulated navigation agent to a physical
+quadruped robot.
+
+% ================================================================ 2
+\section{Long-Horizon Navigation Demonstrations in Habitat}
+The Habitat demonstrations use HM3D indoor environments and long-horizon navigation tasks from the LH-VLN
+benchmark. All videos (in the \href{\driveFolder}{shared Google Drive folder}) use the same test episode and starting position, a two-floor house (HM3D scene
+00861) with the instruction \emph{``take the bath towel in bedroom to the laundry basket in bathroom, then
+retrieve a bag from the kitchen''}, which comprises three sequential subtasks.
+
+\subsection*{Main Demonstration --- Three-Way Comparison}
+\begin{figure}[h]
+  \centering
+  \href{\linkCompare}{\includegraphics[width=0.72\linewidth]{figures/three_way_demo_frame.png}}
+  \caption{Three-way comparison of the same episode at the moment the FantasyVLN baseline predicts STOP in
+  the first subtask. Panels from left to right are reference, baseline and conceptual recovery. On-screen
+  values are taken from the corresponding simulator runs.}
+\end{figure}
+
+The three sequences are shown side by side, synchronised at the start and at each subtask boundary,
+together with the instruction, subtask progress, step count, distance to the current target and navigation
+status. The left panel replays the expert actions provided with the LH-VLN dataset and completes all three
+subtasks. The centre panel is the original FantasyVLN model with its official pretrained weights. It predicts
+STOP after 47 actions with the first target still about 27\,m away. The benchmark then counts that subtask as
+failed and continues with the next one, and no subtask is completed in this episode. The right panel is an
+illustrative continuation that follows the baseline up to the premature STOP, treats the current subgoal as
+not yet completed and continues along a path generated by the simulator's shortest-path planner. It is a
+conceptual demonstration and does not represent StageVLN inference results.
+
+{\small Video\ \href{\linkCompare}{\textit{StageVLN\_Three\_Way\_Research\_Demo.mp4}}}
+
+\subsection*{Supporting Individual Runs}
+{\small Reference navigation \href{\linkGT}{\textit{01\_GroundTruth\_Reference\_Navigation.mp4}}\\
+FantasyVLN baseline \href{\linkBaseline}{\textit{02\_FantasyVLN\_Baseline.mp4}}\\
+StageVLN conceptual recovery \href{\linkStage}{\textit{03\_StageVLN\_Conceptual\_Recovery.mp4}}}
+
+
+\clearpage
+% ================================================================ 3
+\section{Preliminary Unitree Go2 Simulation in NVIDIA Isaac Sim}
+As a preliminary step towards robot-specific implementation, an initial simulation environment has been
+prepared in NVIDIA Isaac Sim using a Unitree Go2 quadruped robot. It demonstrates instruction-based navigation
+in an indoor office scene and is being used to explore the requirements for integrating the proposed StageVLN
+framework with a realistic robotic platform. In this demonstration, multi-stage instructions are executed by a
+scripted executor, in which the goal of each stage is taken from the scene's ground-truth map and reached with a
+conventional path planner. The video is therefore a preliminary simulation demonstration and does not
+represent a completed StageVLN integration or a validated long-horizon VLN system.
+
+\begin{figure}[h]
+  \centering
+  \href{\linkGoTwo}{\includegraphics[width=0.49\linewidth]{figures/isaac_go2_frame_a.png}}\hfill
+  \href{\linkGoTwo}{\includegraphics[width=0.49\linewidth]{figures/isaac_go2_frame_b.png}}
+  \caption{Preliminary Unitree Go2 navigation demonstration in NVIDIA Isaac Sim, providing an initial platform
+  for future StageVLN integration. Each frame shows the simulator viewport, the robot's left, front and right
+  camera views, and the active instruction with its stage progress.}
+\end{figure}
+
+\demo{Unitree Go2 Preliminary Instruction-Based Navigation in Isaac Sim}{The simulated Go2 carries out
+multi-stage indoor navigation instructions with the scripted executor described above (video shown at
+4$\times$ speed).}{\linkGoTwo}{05\_Go2\_Instruction\_Missions\_4x.mp4}
+
+\textbf{Intended future work} in Isaac Sim includes
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item integrating StageVLN with the simulated Unitree Go2
+  \item connecting simulated visual observations and robot-state information to the VLN reasoning pipeline
+  \item translating navigation decisions into executable robot movements
+  \item evaluating long-horizon navigation under robot-specific sensing and motion constraints
+  \item preparing the system for subsequent deployment on the physical Unitree Go2.
+\end{itemize}
+
+% ================================================================ 4
+\section{Toward Physical Implementation}
+The planned research progression moves from benchmark simulation, through robot-specific simulation, to the
+physical robot.
+
+\begin{center}
+\begin{tikzpicture}[node distance=8mm,
+  stage/.style={draw,thick,align=center,font=\small,minimum height=11mm,text width=4.0cm},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+  \node[stage] (h) {\textbf{Habitat-Sim}\\StageVLN development};
+  \node[stage,right=of h] (i) {\textbf{NVIDIA Isaac Sim}\\Quadruped integration};
+  \node[stage,right=of i] (p) {\textbf{Physical Unitree Go2}\\Sim-to-real evaluation};
+  \draw[arr] (h) -- (i);
+  \draw[arr] (i) -- (p);
+\end{tikzpicture}
+\end{center}
+
+\begin{description}[leftmargin=0pt,itemsep=2pt,font=\normalfont\bfseries]
+  \item[Habitat-Sim] StageVLN architecture development, baseline comparison and long-horizon benchmark
+  evaluation.
+  \item[NVIDIA Isaac Sim] Quadruped-specific integration, sensor and motion validation, and navigation testing
+  toward StageVLN integration.
+  \item[Physical Unitree Go2] Server-connected VLN deployment, real-world navigation experiments and systematic
+  sim-to-real performance evaluation.
+\end{description}
+
+The eventual objective is to investigate whether the StageVLN framework can be effectively transferred to
+and validated on a real robotic platform, while identifying the perception, reasoning and motion-execution
+challenges associated with physical deployment.
+
+\end{document}

@@ -1,0 +1,22 @@
+% Preview of the new proposal content only (not the full proposal). Build: tectonic preview.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setcounter{section}{6}\setcounter{subsection}{0}
+\begin{document}
+\addtocounter{section}{-1}\refstepcounter{section}
+\input{section_6_1_isaac_sim.tex}
+
+\bigskip\noindent\textbf{Progress table -- new rows}\\[4pt]
+\begin{tabular}{lr}\toprule Item & Status\\\midrule
+Initial Unitree Go2 simulation environment in NVIDIA Isaac Sim & Completed \\
+StageVLN integration and evaluation in Isaac Sim                & Planned   \\
+Sim-to-real transfer and physical validation on Unitree Go2     & Planned   \\
+\bottomrule\end{tabular}
+
+\bigskip\noindent\textbf{Updated physical validation roadmap}
+\input{roadmap_update.tex}
+\end{document}

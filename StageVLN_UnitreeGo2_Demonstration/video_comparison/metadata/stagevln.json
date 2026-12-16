@@ -1,0 +1,3196 @@
+{
+ "method": "STAGEVLN \u2013 CONCEPTUAL RECOVERY",
+ "key": "stagevln",
+ "kind": "conceptual",
+ "video": "../videos/processed/03_StageVLN_Conceptual_Recovery.mp4",
+ "source_run": "videos/source/stagevln_conceptual_recovery__batch_1__episode_20",
+ "episode_id": "batch_1/episode_20",
+ "scene": "00861-GLAQ4DNUx5U",
+ "instruction": "take the bath towel in bedroom to the laundry basket in bathroom, then retrieve a bag from the kitchen",
+ "num_subtasks": 3,
+ "frame_verification": {
+  "checked_steps": 388,
+  "worst_mean_abs_err": 2.76
+ },
+ "subtasks": [
+  {
+   "subtask": 1,
+   "target": "bath towel",
+   "completed": true,
+   "stop_distance_m": 0.81,
+   "end_step": 196
+  },
+  {
+   "subtask": 2,
+   "target": "laundry basket",
+   "completed": true,
+   "stop_distance_m": 0.94,
+   "end_step": 300
+  },
+  {
+   "subtask": 3,
+   "target": "bag",
+   "completed": true,
+   "stop_distance_m": 0.91,
+   "end_step": 387
+  }
+ ],
+ "events": [
+  {
+   "step": 47,
+   "offset_s": 0.0,
+   "duration_s": 1.8,
+   "type": "stop_candidate",
+   "title": "Premature STOP detected",
+   "detail": "Baseline policy proposes STOP during subtask 1",
+   "timeline_label": "StageVLN: STOP rejected",
+   "explanation": "FantasyVLN predicts STOP while the bath towel is still far away. The StageVLN illustration checks the goal, rejects the STOP and keeps navigating."
+  },
+  {
+   "step": 47,
+   "offset_s": 1.8,
+   "duration_s": 1.8,
+   "type": "goal_not_verified",
+   "title": "Goal verification: FAILED",
+   "detail": "Subtask 1 goal not reached \u2192 STOP rejected"
+  },
+  {
+   "step": 47,
+   "offset_s": 3.6,
+   "duration_s": 2.8,
+   "type": "recovery_initiated",
+   "title": "Continue navigation",
+   "detail": "Recovery initiated (illustrative scripted planner)"
+  },
+  {
+   "step": 196,
+   "type": "subtask_completed",
+   "title": "Subtask 1 completed",
+   "detail": "STOP 0.81 m from the bath towel",
+   "duration_s": 2.5,
+   "timeline_label": "StageVLN (concept): S1 \u2713"
+  },
+  {
+   "step": 300,
+   "type": "subtask_completed",
+   "title": "Subtask 2 completed",
+   "detail": "STOP 0.94 m from the laundry basket",
+   "duration_s": 2.5,
+   "timeline_label": "StageVLN (concept): S2 \u2713"
+  },
+  {
+   "step": 387,
+   "type": "final_goal_reached",
+   "title": "Final goal reached",
+   "detail": "STOP 0.91 m from the bag",
+   "duration_s": 2.5,
+   "timeline_label": "StageVLN (concept): S3 \u2713"
+  }
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "frame": 32,
+   "subtask": 1,
+   "action": null,
+   "distance_to_goal": null,
+   "status": "start"
+  },
+  {
+   "step": 1,
+   "frame": 33,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 27.47,
+   "status": "navigating"
+  },
+  {
+   "step": 2,
+   "frame": 34,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 27.22,
+   "status": "navigating"
+  },
+  {
+   "step": 3,
+   "frame": 35,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.97,
+   "status": "navigating"
+  },
+  {
+   "step": 4,
+   "frame": 36,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.72,
+   "status": "navigating"
+  },
+  {
+   "step": 5,
+   "frame": 37,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.47,
+   "status": "navigating"
+  },
+  {
+   "step": 6,
+   "frame": 38,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.22,
+   "status": "navigating"
+  },
+  {
+   "step": 7,
+   "frame": 39,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.97,
+   "status": "navigating"
+  },
+  {
+   "step": 8,
+   "frame": 40,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.72,
+   "status": "navigating"
+  },
+  {
+   "step": 9,
+   "frame": 41,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.47,
+   "status": "navigating"
+  },
+  {
+   "step": 10,
+   "frame": 42,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 25.47,
+   "status": "navigating"
+  },
+  {
+   "step": 11,
+   "frame": 43,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.26,
+   "status": "navigating"
+  },
+  {
+   "step": 12,
+   "frame": 44,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 25.26,
+   "status": "navigating"
+  },
+  {
+   "step": 13,
+   "frame": 45,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.02,
+   "status": "navigating"
+  },
+  {
+   "step": 14,
+   "frame": 46,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.77,
+   "status": "navigating"
+  },
+  {
+   "step": 15,
+   "frame": 47,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 24.77,
+   "status": "navigating"
+  },
+  {
+   "step": 16,
+   "frame": 48,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.58,
+   "status": "navigating"
+  },
+  {
+   "step": 17,
+   "frame": 49,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 24.58,
+   "status": "navigating"
+  },
+  {
+   "step": 18,
+   "frame": 50,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.34,
+   "status": "navigating"
+  },
+  {
+   "step": 19,
+   "frame": 51,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.1,
+   "status": "navigating"
+  },
+  {
+   "step": 20,
+   "frame": 52,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.88,
+   "status": "navigating"
+  },
+  {
+   "step": 21,
+   "frame": 53,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.67,
+   "status": "navigating"
+  },
+  {
+   "step": 22,
+   "frame": 54,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 23.67,
+   "status": "navigating"
+  },
+  {
+   "step": 23,
+   "frame": 55,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.61,
+   "status": "navigating"
+  },
+  {
+   "step": 24,
+   "frame": 56,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.63,
+   "status": "navigating"
+  },
+  {
+   "step": 25,
+   "frame": 57,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.72,
+   "status": "navigating"
+  },
+  {
+   "step": 26,
+   "frame": 58,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 23.72,
+   "status": "navigating"
+  },
+  {
+   "step": 27,
+   "frame": 59,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.94,
+   "status": "navigating"
+  },
+  {
+   "step": 28,
+   "frame": 60,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.17,
+   "status": "navigating"
+  },
+  {
+   "step": 29,
+   "frame": 61,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.4,
+   "status": "navigating"
+  },
+  {
+   "step": 30,
+   "frame": 62,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 24.4,
+   "status": "navigating"
+  },
+  {
+   "step": 31,
+   "frame": 63,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.65,
+   "status": "navigating"
+  },
+  {
+   "step": 32,
+   "frame": 64,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.89,
+   "status": "navigating"
+  },
+  {
+   "step": 33,
+   "frame": 65,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 24.89,
+   "status": "navigating"
+  },
+  {
+   "step": 34,
+   "frame": 66,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.1,
+   "status": "navigating"
+  },
+  {
+   "step": 35,
+   "frame": 67,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.31,
+   "status": "navigating"
+  },
+  {
+   "step": 36,
+   "frame": 68,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 25.31,
+   "status": "navigating"
+  },
+  {
+   "step": 37,
+   "frame": 69,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.56,
+   "status": "navigating"
+  },
+  {
+   "step": 38,
+   "frame": 70,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 25.56,
+   "status": "navigating"
+  },
+  {
+   "step": 39,
+   "frame": 71,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.77,
+   "status": "navigating"
+  },
+  {
+   "step": 40,
+   "frame": 72,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.06,
+   "status": "navigating"
+  },
+  {
+   "step": 41,
+   "frame": 73,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 26.06,
+   "status": "navigating"
+  },
+  {
+   "step": 42,
+   "frame": 74,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 26.06,
+   "status": "navigating"
+  },
+  {
+   "step": 43,
+   "frame": 75,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.3,
+   "status": "navigating"
+  },
+  {
+   "step": 44,
+   "frame": 76,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.55,
+   "status": "navigating"
+  },
+  {
+   "step": 45,
+   "frame": 77,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 26.55,
+   "status": "navigating"
+  },
+  {
+   "step": 46,
+   "frame": 78,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.68,
+   "status": "navigating"
+  },
+  {
+   "step": 47,
+   "frame": 102,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 48,
+   "frame": 103,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 49,
+   "frame": 104,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 50,
+   "frame": 105,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 51,
+   "frame": 106,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 52,
+   "frame": 107,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.68,
+   "status": "recovering"
+  },
+  {
+   "step": 53,
+   "frame": 108,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.45,
+   "status": "recovering"
+  },
+  {
+   "step": 54,
+   "frame": 109,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.45,
+   "status": "recovering"
+  },
+  {
+   "step": 55,
+   "frame": 110,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 26.21,
+   "status": "recovering"
+  },
+  {
+   "step": 56,
+   "frame": 111,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.21,
+   "status": "recovering"
+  },
+  {
+   "step": 57,
+   "frame": 112,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 26.21,
+   "status": "recovering"
+  },
+  {
+   "step": 58,
+   "frame": 113,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.87,
+   "status": "recovering"
+  },
+  {
+   "step": 59,
+   "frame": 114,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 25.87,
+   "status": "recovering"
+  },
+  {
+   "step": 60,
+   "frame": 115,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.62,
+   "status": "recovering"
+  },
+  {
+   "step": 61,
+   "frame": 116,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 25.62,
+   "status": "recovering"
+  },
+  {
+   "step": 62,
+   "frame": 117,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.39,
+   "status": "recovering"
+  },
+  {
+   "step": 63,
+   "frame": 118,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 25.39,
+   "status": "recovering"
+  },
+  {
+   "step": 64,
+   "frame": 119,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 25.14,
+   "status": "recovering"
+  },
+  {
+   "step": 65,
+   "frame": 120,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.89,
+   "status": "recovering"
+  },
+  {
+   "step": 66,
+   "frame": 121,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.64,
+   "status": "recovering"
+  },
+  {
+   "step": 67,
+   "frame": 122,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.39,
+   "status": "recovering"
+  },
+  {
+   "step": 68,
+   "frame": 123,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 24.14,
+   "status": "recovering"
+  },
+  {
+   "step": 69,
+   "frame": 124,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.89,
+   "status": "recovering"
+  },
+  {
+   "step": 70,
+   "frame": 125,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.64,
+   "status": "recovering"
+  },
+  {
+   "step": 71,
+   "frame": 126,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.39,
+   "status": "recovering"
+  },
+  {
+   "step": 72,
+   "frame": 127,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 23.14,
+   "status": "recovering"
+  },
+  {
+   "step": 73,
+   "frame": 128,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 22.89,
+   "status": "recovering"
+  },
+  {
+   "step": 74,
+   "frame": 129,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 22.64,
+   "status": "recovering"
+  },
+  {
+   "step": 75,
+   "frame": 130,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 22.39,
+   "status": "recovering"
+  },
+  {
+   "step": 76,
+   "frame": 131,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 22.15,
+   "status": "recovering"
+  },
+  {
+   "step": 77,
+   "frame": 132,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 22.15,
+   "status": "recovering"
+  },
+  {
+   "step": 78,
+   "frame": 133,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 21.9,
+   "status": "recovering"
+  },
+  {
+   "step": 79,
+   "frame": 134,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 21.65,
+   "status": "recovering"
+  },
+  {
+   "step": 80,
+   "frame": 135,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 21.41,
+   "status": "recovering"
+  },
+  {
+   "step": 81,
+   "frame": 136,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 21.16,
+   "status": "recovering"
+  },
+  {
+   "step": 82,
+   "frame": 137,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 20.91,
+   "status": "recovering"
+  },
+  {
+   "step": 83,
+   "frame": 138,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 20.67,
+   "status": "recovering"
+  },
+  {
+   "step": 84,
+   "frame": 139,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 20.42,
+   "status": "recovering"
+  },
+  {
+   "step": 85,
+   "frame": 140,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 20.18,
+   "status": "recovering"
+  },
+  {
+   "step": 86,
+   "frame": 141,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 19.94,
+   "status": "recovering"
+  },
+  {
+   "step": 87,
+   "frame": 142,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 19.7,
+   "status": "recovering"
+  },
+  {
+   "step": 88,
+   "frame": 143,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 19.7,
+   "status": "recovering"
+  },
+  {
+   "step": 89,
+   "frame": 144,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 19.45,
+   "status": "recovering"
+  },
+  {
+   "step": 90,
+   "frame": 145,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 19.21,
+   "status": "recovering"
+  },
+  {
+   "step": 91,
+   "frame": 146,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 19.21,
+   "status": "recovering"
+  },
+  {
+   "step": 92,
+   "frame": 147,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 18.97,
+   "status": "recovering"
+  },
+  {
+   "step": 93,
+   "frame": 148,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 18.97,
+   "status": "recovering"
+  },
+  {
+   "step": 94,
+   "frame": 149,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 18.73,
+   "status": "recovering"
+  },
+  {
+   "step": 95,
+   "frame": 150,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 18.73,
+   "status": "recovering"
+  },
+  {
+   "step": 96,
+   "frame": 151,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 18.49,
+   "status": "recovering"
+  },
+  {
+   "step": 97,
+   "frame": 152,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 18.49,
+   "status": "recovering"
+  },
+  {
+   "step": 98,
+   "frame": 153,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 18.25,
+   "status": "recovering"
+  },
+  {
+   "step": 99,
+   "frame": 154,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 18.25,
+   "status": "recovering"
+  },
+  {
+   "step": 100,
+   "frame": 155,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 18.0,
+   "status": "recovering"
+  },
+  {
+   "step": 101,
+   "frame": 156,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 18.0,
+   "status": "recovering"
+  },
+  {
+   "step": 102,
+   "frame": 157,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 17.79,
+   "status": "recovering"
+  },
+  {
+   "step": 103,
+   "frame": 158,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 17.79,
+   "status": "recovering"
+  },
+  {
+   "step": 104,
+   "frame": 159,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 17.6,
+   "status": "recovering"
+  },
+  {
+   "step": 105,
+   "frame": 160,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 17.6,
+   "status": "recovering"
+  },
+  {
+   "step": 106,
+   "frame": 161,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 17.6,
+   "status": "recovering"
+  },
+  {
+   "step": 107,
+   "frame": 162,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 17.35,
+   "status": "recovering"
+  },
+  {
+   "step": 108,
+   "frame": 163,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 17.1,
+   "status": "recovering"
+  },
+  {
+   "step": 109,
+   "frame": 164,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 16.85,
+   "status": "recovering"
+  },
+  {
+   "step": 110,
+   "frame": 165,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 16.6,
+   "status": "recovering"
+  },
+  {
+   "step": 111,
+   "frame": 166,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 16.35,
+   "status": "recovering"
+  },
+  {
+   "step": 112,
+   "frame": 167,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 16.1,
+   "status": "recovering"
+  },
+  {
+   "step": 113,
+   "frame": 168,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 15.85,
+   "status": "recovering"
+  },
+  {
+   "step": 114,
+   "frame": 169,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 15.61,
+   "status": "recovering"
+  },
+  {
+   "step": 115,
+   "frame": 170,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 15.36,
+   "status": "recovering"
+  },
+  {
+   "step": 116,
+   "frame": 171,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 15.11,
+   "status": "recovering"
+  },
+  {
+   "step": 117,
+   "frame": 172,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 14.87,
+   "status": "recovering"
+  },
+  {
+   "step": 118,
+   "frame": 173,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 14.62,
+   "status": "recovering"
+  },
+  {
+   "step": 119,
+   "frame": 174,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 14.38,
+   "status": "recovering"
+  },
+  {
+   "step": 120,
+   "frame": 175,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 14.14,
+   "status": "recovering"
+  },
+  {
+   "step": 121,
+   "frame": 176,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 14.14,
+   "status": "recovering"
+  },
+  {
+   "step": 122,
+   "frame": 177,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 13.89,
+   "status": "recovering"
+  },
+  {
+   "step": 123,
+   "frame": 178,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 13.89,
+   "status": "recovering"
+  },
+  {
+   "step": 124,
+   "frame": 179,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 13.65,
+   "status": "recovering"
+  },
+  {
+   "step": 125,
+   "frame": 180,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 13.43,
+   "status": "recovering"
+  },
+  {
+   "step": 126,
+   "frame": 181,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 13.15,
+   "status": "recovering"
+  },
+  {
+   "step": 127,
+   "frame": 182,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 13.15,
+   "status": "recovering"
+  },
+  {
+   "step": 128,
+   "frame": 183,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 13.15,
+   "status": "recovering"
+  },
+  {
+   "step": 129,
+   "frame": 184,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 13.0,
+   "status": "recovering"
+  },
+  {
+   "step": 130,
+   "frame": 185,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 12.52,
+   "status": "recovering"
+  },
+  {
+   "step": 131,
+   "frame": 186,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 12.52,
+   "status": "recovering"
+  },
+  {
+   "step": 132,
+   "frame": 187,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 12.52,
+   "status": "recovering"
+  },
+  {
+   "step": 133,
+   "frame": 188,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 12.14,
+   "status": "recovering"
+  },
+  {
+   "step": 134,
+   "frame": 189,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 12.14,
+   "status": "recovering"
+  },
+  {
+   "step": 135,
+   "frame": 190,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 11.83,
+   "status": "recovering"
+  },
+  {
+   "step": 136,
+   "frame": 191,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 11.52,
+   "status": "recovering"
+  },
+  {
+   "step": 137,
+   "frame": 192,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 11.23,
+   "status": "recovering"
+  },
+  {
+   "step": 138,
+   "frame": 193,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 11.23,
+   "status": "recovering"
+  },
+  {
+   "step": 139,
+   "frame": 194,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 10.93,
+   "status": "recovering"
+  },
+  {
+   "step": 140,
+   "frame": 195,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 10.64,
+   "status": "recovering"
+  },
+  {
+   "step": 141,
+   "frame": 196,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 10.24,
+   "status": "recovering"
+  },
+  {
+   "step": 142,
+   "frame": 197,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 9.97,
+   "status": "recovering"
+  },
+  {
+   "step": 143,
+   "frame": 198,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 9.69,
+   "status": "recovering"
+  },
+  {
+   "step": 144,
+   "frame": 199,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 9.43,
+   "status": "recovering"
+  },
+  {
+   "step": 145,
+   "frame": 200,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 9.17,
+   "status": "recovering"
+  },
+  {
+   "step": 146,
+   "frame": 201,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 9.17,
+   "status": "recovering"
+  },
+  {
+   "step": 147,
+   "frame": 202,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 8.91,
+   "status": "recovering"
+  },
+  {
+   "step": 148,
+   "frame": 203,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 8.66,
+   "status": "recovering"
+  },
+  {
+   "step": 149,
+   "frame": 204,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 8.41,
+   "status": "recovering"
+  },
+  {
+   "step": 150,
+   "frame": 205,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 8.17,
+   "status": "recovering"
+  },
+  {
+   "step": 151,
+   "frame": 206,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 7.94,
+   "status": "recovering"
+  },
+  {
+   "step": 152,
+   "frame": 207,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 7.94,
+   "status": "recovering"
+  },
+  {
+   "step": 153,
+   "frame": 208,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 7.69,
+   "status": "recovering"
+  },
+  {
+   "step": 154,
+   "frame": 209,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 7.43,
+   "status": "recovering"
+  },
+  {
+   "step": 155,
+   "frame": 210,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 7.19,
+   "status": "recovering"
+  },
+  {
+   "step": 156,
+   "frame": 211,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 6.94,
+   "status": "recovering"
+  },
+  {
+   "step": 157,
+   "frame": 212,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 6.69,
+   "status": "recovering"
+  },
+  {
+   "step": 158,
+   "frame": 213,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 6.45,
+   "status": "recovering"
+  },
+  {
+   "step": 159,
+   "frame": 214,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 6.45,
+   "status": "recovering"
+  },
+  {
+   "step": 160,
+   "frame": 215,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 6.21,
+   "status": "recovering"
+  },
+  {
+   "step": 161,
+   "frame": 216,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 6.21,
+   "status": "recovering"
+  },
+  {
+   "step": 162,
+   "frame": 217,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 5.97,
+   "status": "recovering"
+  },
+  {
+   "step": 163,
+   "frame": 218,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 5.72,
+   "status": "recovering"
+  },
+  {
+   "step": 164,
+   "frame": 219,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 5.49,
+   "status": "recovering"
+  },
+  {
+   "step": 165,
+   "frame": 220,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 5.49,
+   "status": "recovering"
+  },
+  {
+   "step": 166,
+   "frame": 221,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 5.24,
+   "status": "recovering"
+  },
+  {
+   "step": 167,
+   "frame": 222,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 5.01,
+   "status": "recovering"
+  },
+  {
+   "step": 168,
+   "frame": 223,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 5.01,
+   "status": "recovering"
+  },
+  {
+   "step": 169,
+   "frame": 224,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 4.76,
+   "status": "recovering"
+  },
+  {
+   "step": 170,
+   "frame": 225,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 4.51,
+   "status": "recovering"
+  },
+  {
+   "step": 171,
+   "frame": 226,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 4.27,
+   "status": "recovering"
+  },
+  {
+   "step": 172,
+   "frame": 227,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 4.27,
+   "status": "recovering"
+  },
+  {
+   "step": 173,
+   "frame": 228,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 4.01,
+   "status": "recovering"
+  },
+  {
+   "step": 174,
+   "frame": 229,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 4.01,
+   "status": "recovering"
+  },
+  {
+   "step": 175,
+   "frame": 230,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 3.75,
+   "status": "recovering"
+  },
+  {
+   "step": 176,
+   "frame": 231,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 3.75,
+   "status": "recovering"
+  },
+  {
+   "step": 177,
+   "frame": 232,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 3.55,
+   "status": "recovering"
+  },
+  {
+   "step": 178,
+   "frame": 233,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 3.55,
+   "status": "recovering"
+  },
+  {
+   "step": 179,
+   "frame": 234,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 3.55,
+   "status": "recovering"
+  },
+  {
+   "step": 180,
+   "frame": 235,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 3.3,
+   "status": "recovering"
+  },
+  {
+   "step": 181,
+   "frame": 236,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 3.05,
+   "status": "recovering"
+  },
+  {
+   "step": 182,
+   "frame": 237,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 2.8,
+   "status": "recovering"
+  },
+  {
+   "step": 183,
+   "frame": 238,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 2.8,
+   "status": "recovering"
+  },
+  {
+   "step": 184,
+   "frame": 239,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 2.5,
+   "status": "recovering"
+  },
+  {
+   "step": 185,
+   "frame": 240,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 2.26,
+   "status": "recovering"
+  },
+  {
+   "step": 186,
+   "frame": 241,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 2.26,
+   "status": "recovering"
+  },
+  {
+   "step": 187,
+   "frame": 242,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 2.01,
+   "status": "recovering"
+  },
+  {
+   "step": 188,
+   "frame": 243,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 1.77,
+   "status": "recovering"
+  },
+  {
+   "step": 189,
+   "frame": 244,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 1.77,
+   "status": "recovering"
+  },
+  {
+   "step": 190,
+   "frame": 245,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 1.53,
+   "status": "recovering"
+  },
+  {
+   "step": 191,
+   "frame": 246,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 1.29,
+   "status": "recovering"
+  },
+  {
+   "step": 192,
+   "frame": 247,
+   "subtask": 1,
+   "action": "turn_right",
+   "distance_to_goal": 1.29,
+   "status": "recovering"
+  },
+  {
+   "step": 193,
+   "frame": 248,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 1.05,
+   "status": "recovering"
+  },
+  {
+   "step": 194,
+   "frame": 249,
+   "subtask": 1,
+   "action": "turn_left",
+   "distance_to_goal": 1.05,
+   "status": "recovering"
+  },
+  {
+   "step": 195,
+   "frame": 250,
+   "subtask": 1,
+   "action": "move_forward",
+   "distance_to_goal": 0.81,
+   "status": "recovering"
+  },
+  {
+   "step": 196,
+   "frame": 251,
+   "subtask": 1,
+   "action": "stop",
+   "distance_to_goal": 0.81,
+   "status": "goal_reached"
+  },
+  {
+   "step": 197,
+   "frame": 267,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 198,
+   "frame": 268,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 199,
+   "frame": 269,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 200,
+   "frame": 270,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 201,
+   "frame": 271,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 202,
+   "frame": 272,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 17.58,
+   "status": "recovering"
+  },
+  {
+   "step": 203,
+   "frame": 273,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 17.34,
+   "status": "recovering"
+  },
+  {
+   "step": 204,
+   "frame": 274,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 17.1,
+   "status": "recovering"
+  },
+  {
+   "step": 205,
+   "frame": 275,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 17.1,
+   "status": "recovering"
+  },
+  {
+   "step": 206,
+   "frame": 276,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 16.85,
+   "status": "recovering"
+  },
+  {
+   "step": 207,
+   "frame": 277,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 16.61,
+   "status": "recovering"
+  },
+  {
+   "step": 208,
+   "frame": 278,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 16.61,
+   "status": "recovering"
+  },
+  {
+   "step": 209,
+   "frame": 279,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 16.37,
+   "status": "recovering"
+  },
+  {
+   "step": 210,
+   "frame": 280,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 16.37,
+   "status": "recovering"
+  },
+  {
+   "step": 211,
+   "frame": 281,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 16.13,
+   "status": "recovering"
+  },
+  {
+   "step": 212,
+   "frame": 282,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 16.13,
+   "status": "recovering"
+  },
+  {
+   "step": 213,
+   "frame": 283,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 15.89,
+   "status": "recovering"
+  },
+  {
+   "step": 214,
+   "frame": 284,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 15.89,
+   "status": "recovering"
+  },
+  {
+   "step": 215,
+   "frame": 285,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 15.6,
+   "status": "recovering"
+  },
+  {
+   "step": 216,
+   "frame": 286,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 15.35,
+   "status": "recovering"
+  },
+  {
+   "step": 217,
+   "frame": 287,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 15.1,
+   "status": "recovering"
+  },
+  {
+   "step": 218,
+   "frame": 288,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 15.1,
+   "status": "recovering"
+  },
+  {
+   "step": 219,
+   "frame": 289,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 14.83,
+   "status": "recovering"
+  },
+  {
+   "step": 220,
+   "frame": 290,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 14.83,
+   "status": "recovering"
+  },
+  {
+   "step": 221,
+   "frame": 291,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 14.62,
+   "status": "recovering"
+  },
+  {
+   "step": 222,
+   "frame": 292,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 14.62,
+   "status": "recovering"
+  },
+  {
+   "step": 223,
+   "frame": 293,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 14.62,
+   "status": "recovering"
+  },
+  {
+   "step": 224,
+   "frame": 294,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 14.37,
+   "status": "recovering"
+  },
+  {
+   "step": 225,
+   "frame": 295,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 14.16,
+   "status": "recovering"
+  },
+  {
+   "step": 226,
+   "frame": 296,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 14.16,
+   "status": "recovering"
+  },
+  {
+   "step": 227,
+   "frame": 297,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 13.91,
+   "status": "recovering"
+  },
+  {
+   "step": 228,
+   "frame": 298,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 13.66,
+   "status": "recovering"
+  },
+  {
+   "step": 229,
+   "frame": 299,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 13.41,
+   "status": "recovering"
+  },
+  {
+   "step": 230,
+   "frame": 300,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 13.17,
+   "status": "recovering"
+  },
+  {
+   "step": 231,
+   "frame": 301,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 12.92,
+   "status": "recovering"
+  },
+  {
+   "step": 232,
+   "frame": 302,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 12.68,
+   "status": "recovering"
+  },
+  {
+   "step": 233,
+   "frame": 303,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 12.68,
+   "status": "recovering"
+  },
+  {
+   "step": 234,
+   "frame": 304,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 12.44,
+   "status": "recovering"
+  },
+  {
+   "step": 235,
+   "frame": 305,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 12.44,
+   "status": "recovering"
+  },
+  {
+   "step": 236,
+   "frame": 306,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 12.2,
+   "status": "recovering"
+  },
+  {
+   "step": 237,
+   "frame": 307,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 11.95,
+   "status": "recovering"
+  },
+  {
+   "step": 238,
+   "frame": 308,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 11.72,
+   "status": "recovering"
+  },
+  {
+   "step": 239,
+   "frame": 309,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 11.72,
+   "status": "recovering"
+  },
+  {
+   "step": 240,
+   "frame": 310,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 11.47,
+   "status": "recovering"
+  },
+  {
+   "step": 241,
+   "frame": 311,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 11.47,
+   "status": "recovering"
+  },
+  {
+   "step": 242,
+   "frame": 312,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 11.24,
+   "status": "recovering"
+  },
+  {
+   "step": 243,
+   "frame": 313,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 11.24,
+   "status": "recovering"
+  },
+  {
+   "step": 244,
+   "frame": 314,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 10.99,
+   "status": "recovering"
+  },
+  {
+   "step": 245,
+   "frame": 315,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 10.74,
+   "status": "recovering"
+  },
+  {
+   "step": 246,
+   "frame": 316,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 10.74,
+   "status": "recovering"
+  },
+  {
+   "step": 247,
+   "frame": 317,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 10.49,
+   "status": "recovering"
+  },
+  {
+   "step": 248,
+   "frame": 318,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 10.24,
+   "status": "recovering"
+  },
+  {
+   "step": 249,
+   "frame": 319,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 9.99,
+   "status": "recovering"
+  },
+  {
+   "step": 250,
+   "frame": 320,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 9.74,
+   "status": "recovering"
+  },
+  {
+   "step": 251,
+   "frame": 321,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 9.49,
+   "status": "recovering"
+  },
+  {
+   "step": 252,
+   "frame": 322,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 9.24,
+   "status": "recovering"
+  },
+  {
+   "step": 253,
+   "frame": 323,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 8.99,
+   "status": "recovering"
+  },
+  {
+   "step": 254,
+   "frame": 324,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 8.74,
+   "status": "recovering"
+  },
+  {
+   "step": 255,
+   "frame": 325,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 8.51,
+   "status": "recovering"
+  },
+  {
+   "step": 256,
+   "frame": 326,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 8.51,
+   "status": "recovering"
+  },
+  {
+   "step": 257,
+   "frame": 327,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 8.26,
+   "status": "recovering"
+  },
+  {
+   "step": 258,
+   "frame": 328,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 8.26,
+   "status": "recovering"
+  },
+  {
+   "step": 259,
+   "frame": 329,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 8.04,
+   "status": "recovering"
+  },
+  {
+   "step": 260,
+   "frame": 330,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 8.04,
+   "status": "recovering"
+  },
+  {
+   "step": 261,
+   "frame": 331,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 7.79,
+   "status": "recovering"
+  },
+  {
+   "step": 262,
+   "frame": 332,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 7.54,
+   "status": "recovering"
+  },
+  {
+   "step": 263,
+   "frame": 333,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 7.29,
+   "status": "recovering"
+  },
+  {
+   "step": 264,
+   "frame": 334,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 7.05,
+   "status": "recovering"
+  },
+  {
+   "step": 265,
+   "frame": 335,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 6.8,
+   "status": "recovering"
+  },
+  {
+   "step": 266,
+   "frame": 336,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 6.55,
+   "status": "recovering"
+  },
+  {
+   "step": 267,
+   "frame": 337,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 6.31,
+   "status": "recovering"
+  },
+  {
+   "step": 268,
+   "frame": 338,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 6.09,
+   "status": "recovering"
+  },
+  {
+   "step": 269,
+   "frame": 339,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 6.09,
+   "status": "recovering"
+  },
+  {
+   "step": 270,
+   "frame": 340,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 6.09,
+   "status": "recovering"
+  },
+  {
+   "step": 271,
+   "frame": 341,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 5.82,
+   "status": "recovering"
+  },
+  {
+   "step": 272,
+   "frame": 342,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 5.82,
+   "status": "recovering"
+  },
+  {
+   "step": 273,
+   "frame": 343,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 5.57,
+   "status": "recovering"
+  },
+  {
+   "step": 274,
+   "frame": 344,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 5.33,
+   "status": "recovering"
+  },
+  {
+   "step": 275,
+   "frame": 345,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 5.33,
+   "status": "recovering"
+  },
+  {
+   "step": 276,
+   "frame": 346,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 5.09,
+   "status": "recovering"
+  },
+  {
+   "step": 277,
+   "frame": 347,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 4.84,
+   "status": "recovering"
+  },
+  {
+   "step": 278,
+   "frame": 348,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 4.84,
+   "status": "recovering"
+  },
+  {
+   "step": 279,
+   "frame": 349,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 4.6,
+   "status": "recovering"
+  },
+  {
+   "step": 280,
+   "frame": 350,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 4.36,
+   "status": "recovering"
+  },
+  {
+   "step": 281,
+   "frame": 351,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 4.36,
+   "status": "recovering"
+  },
+  {
+   "step": 282,
+   "frame": 352,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 4.12,
+   "status": "recovering"
+  },
+  {
+   "step": 283,
+   "frame": 353,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 3.88,
+   "status": "recovering"
+  },
+  {
+   "step": 284,
+   "frame": 354,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 3.88,
+   "status": "recovering"
+  },
+  {
+   "step": 285,
+   "frame": 355,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 3.64,
+   "status": "recovering"
+  },
+  {
+   "step": 286,
+   "frame": 356,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 3.41,
+   "status": "recovering"
+  },
+  {
+   "step": 287,
+   "frame": 357,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 3.41,
+   "status": "recovering"
+  },
+  {
+   "step": 288,
+   "frame": 358,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 3.16,
+   "status": "recovering"
+  },
+  {
+   "step": 289,
+   "frame": 359,
+   "subtask": 2,
+   "action": "turn_left",
+   "distance_to_goal": 3.16,
+   "status": "recovering"
+  },
+  {
+   "step": 290,
+   "frame": 360,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 2.94,
+   "status": "recovering"
+  },
+  {
+   "step": 291,
+   "frame": 361,
+   "subtask": 2,
+   "action": "turn_right",
+   "distance_to_goal": 2.94,
+   "status": "recovering"
+  },
+  {
+   "step": 292,
+   "frame": 362,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 2.69,
+   "status": "recovering"
+  },
+  {
+   "step": 293,
+   "frame": 363,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 2.44,
+   "status": "recovering"
+  },
+  {
+   "step": 294,
+   "frame": 364,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 2.19,
+   "status": "recovering"
+  },
+  {
+   "step": 295,
+   "frame": 365,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 1.94,
+   "status": "recovering"
+  },
+  {
+   "step": 296,
+   "frame": 366,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 1.69,
+   "status": "recovering"
+  },
+  {
+   "step": 297,
+   "frame": 367,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 1.44,
+   "status": "recovering"
+  },
+  {
+   "step": 298,
+   "frame": 368,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 1.19,
+   "status": "recovering"
+  },
+  {
+   "step": 299,
+   "frame": 369,
+   "subtask": 2,
+   "action": "move_forward",
+   "distance_to_goal": 0.94,
+   "status": "recovering"
+  },
+  {
+   "step": 300,
+   "frame": 370,
+   "subtask": 2,
+   "action": "stop",
+   "distance_to_goal": 0.94,
+   "status": "goal_reached"
+  },
+  {
+   "step": 301,
+   "frame": 386,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 302,
+   "frame": 387,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 303,
+   "frame": 388,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 304,
+   "frame": 389,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 305,
+   "frame": 390,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 306,
+   "frame": 391,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 16.24,
+   "status": "recovering"
+  },
+  {
+   "step": 307,
+   "frame": 392,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 15.99,
+   "status": "recovering"
+  },
+  {
+   "step": 308,
+   "frame": 393,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 15.74,
+   "status": "recovering"
+  },
+  {
+   "step": 309,
+   "frame": 394,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 15.49,
+   "status": "recovering"
+  },
+  {
+   "step": 310,
+   "frame": 395,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 15.24,
+   "status": "recovering"
+  },
+  {
+   "step": 311,
+   "frame": 396,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 14.99,
+   "status": "recovering"
+  },
+  {
+   "step": 312,
+   "frame": 397,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 14.75,
+   "status": "recovering"
+  },
+  {
+   "step": 313,
+   "frame": 398,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 14.51,
+   "status": "recovering"
+  },
+  {
+   "step": 314,
+   "frame": 399,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 14.27,
+   "status": "recovering"
+  },
+  {
+   "step": 315,
+   "frame": 400,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 14.27,
+   "status": "recovering"
+  },
+  {
+   "step": 316,
+   "frame": 401,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 14.02,
+   "status": "recovering"
+  },
+  {
+   "step": 317,
+   "frame": 402,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 14.02,
+   "status": "recovering"
+  },
+  {
+   "step": 318,
+   "frame": 403,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 13.78,
+   "status": "recovering"
+  },
+  {
+   "step": 319,
+   "frame": 404,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 13.78,
+   "status": "recovering"
+  },
+  {
+   "step": 320,
+   "frame": 405,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 13.54,
+   "status": "recovering"
+  },
+  {
+   "step": 321,
+   "frame": 406,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 13.3,
+   "status": "recovering"
+  },
+  {
+   "step": 322,
+   "frame": 407,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 13.06,
+   "status": "recovering"
+  },
+  {
+   "step": 323,
+   "frame": 408,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 13.06,
+   "status": "recovering"
+  },
+  {
+   "step": 324,
+   "frame": 409,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 12.82,
+   "status": "recovering"
+  },
+  {
+   "step": 325,
+   "frame": 410,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 12.57,
+   "status": "recovering"
+  },
+  {
+   "step": 326,
+   "frame": 411,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 12.57,
+   "status": "recovering"
+  },
+  {
+   "step": 327,
+   "frame": 412,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 12.33,
+   "status": "recovering"
+  },
+  {
+   "step": 328,
+   "frame": 413,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 12.1,
+   "status": "recovering"
+  },
+  {
+   "step": 329,
+   "frame": 414,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 12.1,
+   "status": "recovering"
+  },
+  {
+   "step": 330,
+   "frame": 415,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 11.85,
+   "status": "recovering"
+  },
+  {
+   "step": 331,
+   "frame": 416,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 11.61,
+   "status": "recovering"
+  },
+  {
+   "step": 332,
+   "frame": 417,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 11.61,
+   "status": "recovering"
+  },
+  {
+   "step": 333,
+   "frame": 418,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 11.37,
+   "status": "recovering"
+  },
+  {
+   "step": 334,
+   "frame": 419,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 11.37,
+   "status": "recovering"
+  },
+  {
+   "step": 335,
+   "frame": 420,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 11.37,
+   "status": "recovering"
+  },
+  {
+   "step": 336,
+   "frame": 421,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 11.11,
+   "status": "recovering"
+  },
+  {
+   "step": 337,
+   "frame": 422,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 11.11,
+   "status": "recovering"
+  },
+  {
+   "step": 338,
+   "frame": 423,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 10.86,
+   "status": "recovering"
+  },
+  {
+   "step": 339,
+   "frame": 424,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 10.61,
+   "status": "recovering"
+  },
+  {
+   "step": 340,
+   "frame": 425,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 10.36,
+   "status": "recovering"
+  },
+  {
+   "step": 341,
+   "frame": 426,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 10.11,
+   "status": "recovering"
+  },
+  {
+   "step": 342,
+   "frame": 427,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 9.86,
+   "status": "recovering"
+  },
+  {
+   "step": 343,
+   "frame": 428,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 9.61,
+   "status": "recovering"
+  },
+  {
+   "step": 344,
+   "frame": 429,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 9.36,
+   "status": "recovering"
+  },
+  {
+   "step": 345,
+   "frame": 430,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 9.11,
+   "status": "recovering"
+  },
+  {
+   "step": 346,
+   "frame": 431,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 8.87,
+   "status": "recovering"
+  },
+  {
+   "step": 347,
+   "frame": 432,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 8.63,
+   "status": "recovering"
+  },
+  {
+   "step": 348,
+   "frame": 433,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 8.63,
+   "status": "recovering"
+  },
+  {
+   "step": 349,
+   "frame": 434,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 8.39,
+   "status": "recovering"
+  },
+  {
+   "step": 350,
+   "frame": 435,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 8.15,
+   "status": "recovering"
+  },
+  {
+   "step": 351,
+   "frame": 436,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 8.15,
+   "status": "recovering"
+  },
+  {
+   "step": 352,
+   "frame": 437,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 7.9,
+   "status": "recovering"
+  },
+  {
+   "step": 353,
+   "frame": 438,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 7.65,
+   "status": "recovering"
+  },
+  {
+   "step": 354,
+   "frame": 439,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 7.65,
+   "status": "recovering"
+  },
+  {
+   "step": 355,
+   "frame": 440,
+   "subtask": 3,
+   "action": "turn_left",
+   "distance_to_goal": 7.65,
+   "status": "recovering"
+  },
+  {
+   "step": 356,
+   "frame": 441,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 7.35,
+   "status": "recovering"
+  },
+  {
+   "step": 357,
+   "frame": 442,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 7.08,
+   "status": "recovering"
+  },
+  {
+   "step": 358,
+   "frame": 443,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 6.81,
+   "status": "recovering"
+  },
+  {
+   "step": 359,
+   "frame": 444,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 6.54,
+   "status": "recovering"
+  },
+  {
+   "step": 360,
+   "frame": 445,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 6.24,
+   "status": "recovering"
+  },
+  {
+   "step": 361,
+   "frame": 446,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 5.95,
+   "status": "recovering"
+  },
+  {
+   "step": 362,
+   "frame": 447,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 5.68,
+   "status": "recovering"
+  },
+  {
+   "step": 363,
+   "frame": 448,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 5.41,
+   "status": "recovering"
+  },
+  {
+   "step": 364,
+   "frame": 449,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 5.14,
+   "status": "recovering"
+  },
+  {
+   "step": 365,
+   "frame": 450,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 4.87,
+   "status": "recovering"
+  },
+  {
+   "step": 366,
+   "frame": 451,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 4.6,
+   "status": "recovering"
+  },
+  {
+   "step": 367,
+   "frame": 452,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 4.33,
+   "status": "recovering"
+  },
+  {
+   "step": 368,
+   "frame": 453,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 3.89,
+   "status": "recovering"
+  },
+  {
+   "step": 369,
+   "frame": 454,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 3.62,
+   "status": "recovering"
+  },
+  {
+   "step": 370,
+   "frame": 455,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 3.62,
+   "status": "recovering"
+  },
+  {
+   "step": 371,
+   "frame": 456,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 3.62,
+   "status": "recovering"
+  },
+  {
+   "step": 372,
+   "frame": 457,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 3.34,
+   "status": "recovering"
+  },
+  {
+   "step": 373,
+   "frame": 458,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 3.34,
+   "status": "recovering"
+  },
+  {
+   "step": 374,
+   "frame": 459,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 3.34,
+   "status": "recovering"
+  },
+  {
+   "step": 375,
+   "frame": 460,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 3.34,
+   "status": "recovering"
+  },
+  {
+   "step": 376,
+   "frame": 461,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 3.09,
+   "status": "recovering"
+  },
+  {
+   "step": 377,
+   "frame": 462,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 2.84,
+   "status": "recovering"
+  },
+  {
+   "step": 378,
+   "frame": 463,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 2.59,
+   "status": "recovering"
+  },
+  {
+   "step": 379,
+   "frame": 464,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 2.34,
+   "status": "recovering"
+  },
+  {
+   "step": 380,
+   "frame": 465,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 2.09,
+   "status": "recovering"
+  },
+  {
+   "step": 381,
+   "frame": 466,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 1.85,
+   "status": "recovering"
+  },
+  {
+   "step": 382,
+   "frame": 467,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 1.61,
+   "status": "recovering"
+  },
+  {
+   "step": 383,
+   "frame": 468,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 1.39,
+   "status": "recovering"
+  },
+  {
+   "step": 384,
+   "frame": 469,
+   "subtask": 3,
+   "action": "turn_right",
+   "distance_to_goal": 1.39,
+   "status": "recovering"
+  },
+  {
+   "step": 385,
+   "frame": 470,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 1.15,
+   "status": "recovering"
+  },
+  {
+   "step": 386,
+   "frame": 471,
+   "subtask": 3,
+   "action": "move_forward",
+   "distance_to_goal": 0.91,
+   "status": "recovering"
+  },
+  {
+   "step": 387,
+   "frame": 472,
+   "subtask": 3,
+   "action": "stop",
+   "distance_to_goal": 0.91,
+   "status": "final_goal_reached"
+  }
+ ]
+}
